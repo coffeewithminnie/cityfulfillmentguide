@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Annual City Check-In | Coffee with Minnie</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FAF6F1;
+    --espresso: #2C1A0E;
+    --latte: #C8A882;
+    --foam: #EDE3D8;
+    --accent: #B85C38;
+    --soft: #7A6559;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--cream);
+    color: var(--espresso);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+    padding: 0 0 80px 0;
+  }
+
+  .header {
+    background: var(--espresso);
+    color: var(--cream);
+    padding: 60px 40px 50px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header::before {
+    content: '☕';
+    position: absolute;
+    right: 40px;
+    top: 30px;
+    font-size: 120px;
+    opacity: 0.06;
+    line-height: 1;
+  }
+
+  .header-tag {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--latte);
+    margin-bottom: 16px;
+  }
+
+  .header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 400;
+    line-height: 1.15;
+    max-width: 600px;
+  }
+
+  .header h1 em {
+    font-style: italic;
+    color: var(--latte);
+  }
+
+  .header-sub {
+    margin-top: 20px;
+    font-size: 14px;
+    color: #A09080;
+    max-width: 480px;
+    line-height: 1.7;
+  }
+
+  .meta-bar {
+    background: var(--foam);
+    padding: 20px 40px;
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--latte);
+  }
+
+  .meta-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .meta-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--soft);
+  }
+
+  .meta-input {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--latte);
+    padding: 4px 0;
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    color: var(--espresso);
+    width: 160px;
+    outline: none;
+  }
+
+  .meta-input::placeholder { color: var(--latte); }
+
+  .content {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 50px 40px;
+  }
+
+  .section {
+    margin-bottom: 60px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 28px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--foam);
+  }
+
+  .section-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-weight: 400;
+    color: var(--foam);
+    line-height: 1;
+    flex-shrink: 0;
+    margin-top: -8px;
+  }
+
+  .section-title-block {}
+
+  .section-category {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 400;
+  }
+
+  .question-block {
+    margin-bottom: 28px;
+  }
+
+  .question {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--soft);
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+  }
+
+  .answer-area {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--foam);
+    padding: 10px 0;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    font-size: 15px;
+    color: var(--espresso);
+    resize: none;
+    outline: none;
+    min-height: 60px;
+    line-height: 1.8;
+    transition: border-color 0.2s;
+  }
+
+  .answer-area:focus {
+    border-color: var(--latte);
+  }
+
+  .answer-area::placeholder { color: #C8B8A8; font-style: italic; }
+
+  .rating-block {
+    margin-bottom: 28px;
+  }
+
+  .rating-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--foam);
+    gap: 20px;
+  }
+
+  .rating-label {
+    font-size: 14px;
+    color: var(--espresso);
+    flex: 1;
+  }
+
+  .rating-stars {
+    display: flex;
+    gap: 6px;
+  }
+
+  .star {
+    width: 24px;
+    height: 24px;
+    background: var(--foam);
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    transition: background 0.15s;
+    border: none;
+    color: transparent;
+  }
+
+  .star:hover, .star.active {
+    background: var(--latte);
+    color: var(--espresso);
+  }
+
+  .verdict-section {
+    background: var(--espresso);
+    color: var(--cream);
+    padding: 40px;
+    border-radius: 2px;
+    margin-top: 60px;
+  }
+
+  .verdict-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 400;
+    margin-bottom: 8px;
+  }
+
+  .verdict-title em { font-style: italic; color: var(--latte); }
+
+  .verdict-sub {
+    font-size: 13px;
+    color: #A09080;
+    margin-bottom: 30px;
+  }
+
+  .verdict-options {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+  }
+
+  .verdict-btn {
+    padding: 12px 24px;
+    border: 1px solid #4A3828;
+    background: transparent;
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.5px;
+  }
+
+  .verdict-btn:hover, .verdict-btn.selected {
+    background: var(--latte);
+    border-color: var(--latte);
+    color: var(--espresso);
+  }
+
+  .verdict-note {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #4A3828;
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    font-size: 15px;
+    padding: 10px 0;
+    outline: none;
+    min-height: 80px;
+    resize: none;
+    line-height: 1.8;
+  }
+
+  .verdict-note::placeholder { color: #5A4838; font-style: italic; }
+
+  .print-bar {
+    text-align: center;
+    margin-top: 50px;
+  }
+
+  .print-btn {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 16px 40px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+
+  .print-btn:hover { opacity: 0.85; }
+
+  .minnie-footer {
+    text-align: center;
+    margin-top: 30px;
+    font-size: 12px;
+    color: var(--latte);
+    letter-spacing: 1px;
+  }
+
+  .divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--latte), transparent);
+    margin: 40px 0;
+  }
+
+  @media print {
+    .print-bar, .print-btn { display: none; }
+    body { padding: 0; }
+    .header { padding: 30px; }
+    .content { padding: 30px; }
+  }
+
+  @media (max-width: 600px) {
+    .header, .meta-bar, .content { padding-left: 24px; padding-right: 24px; }
+    .verdict-section { padding: 28px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-tag">Coffee with Minnie ☕ — Annual Template</div>
+  <h1>My Annual<br><em>City Check-In</em></h1>
+  <p class="header-sub">Treat your city like a life partner. Once a year, sit down and honestly ask yourself: how are we doing? This template helps you look up before life quietly drifts.</p>
+</div>
+
+<div class="meta-bar">
+  <div class="meta-field">
+    <span class="meta-label">City</span>
+    <input class="meta-input" placeholder="New York..." type="text">
+  </div>
+  <div class="meta-field">
+    <span class="meta-label">Year</span>
+    <input class="meta-input" placeholder="2025" type="text" style="width:80px">
+  </div>
+  <div class="meta-field">
+    <span class="meta-label">Years in this city</span>
+    <input class="meta-input" placeholder="3" type="text" style="width:60px">
+  </div>
+  <div class="meta-field">
+    <span class="meta-label">Date</span>
+    <input class="meta-input" placeholder="May 2025" type="text" style="width:120px">
+  </div>
+</div>
+
+<div class="content">
+
+  <!-- SECTION 1: MONEY -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">01</div>
+      <div class="section-title-block">
+        <div class="section-category">Foundation</div>
+        <div class="section-title">Finances & Money</div>
+      </div>
+    </div>
+
+    <div class="question-block">
+      <div class="question">Am I actually building something, or just getting by?</div>
+      <textarea class="answer-area" placeholder="Be honest. Look at your savings rate, investments, debt..."></textarea>
+    </div>
+
+    <div class="question-block">
+      <div class="question">What does my money situation look like vs. this time last year?</div>
+      <textarea class="answer-area" placeholder="Savings, net worth, big expenses, financial wins or losses..."></textarea>
+    </div>
+
+    <div class="question-block">
+      <div class="question">What's one money habit I want to start, stop or change?</div>
+      <textarea class="answer-area" placeholder="Be specific. Not 'spend less' but 'cancel X, automate Y'..."></textarea>
+    </div>
+
+    <div class="rating-block">
+      <div class="rating-row">
+        <span class="rating-label">Overall financial health</span>
+        <div class="rating-stars" data-group="finance">
+          <button class="star" onclick="rate(this, 'finance', 1)">●</button>
+          <button class="star" onclick="rate(this, 'finance', 2)">●</button>
+          <button class="star" onclick="rate(this, 'finance', 3)">●</button>
+          <button class="star" onclick="rate(this, 'finance', 4)">●</button>
+          <button class="star" onclick="rate(this, 'finance', 5)">●</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- SECTION 2: CAREER -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">02</div>
+      <div class="section-title-block">
+        <div class="section-category">Growth</div>
+        <div class="section-title">Career & Ambition</div>
+      </div>
+    </div>
+
+    <div class="question-block">
+      <div class="question">Am I still growing, or have I plateaued?</div>
+      <textarea class="answer-area" placeholder="New skills, promotions, projects, stretch moments..."></textarea>
+    </div>
+
+    <div class="question-block">
+      <div class="question">Do I still respect what I'm working on?</div>
+      <textarea class="answer-area" placeholder="Industry, company, role, team, mission..."></textarea>
+    </div>
+
+    <div class="question-block">
+      <div class="question">Where do I want to be career-wise in 12 months?</div>
+      <textarea class="answer-area" placeholder="Specific goal. Not vague. What does success look like?"></textarea>
+    </div>
+
+    <div class="rating-block">
+      <div class="rating-row">
+        <span class="rating-label">Career satisfaction</span>
+        <div class="rating-stars" data-group="career">
+          <button class="star" onclick="rate(this, 'career', 1)">●</button>
+          <button class="star" onclick="rate(this, 'career', 2)">●</button>
+          <button class="star" onclick="rate(this, 'career', 3)">●</button>
+          <button class="star" onclick="rate(this, 'career', 4)">●</button>
+          <button class="star" onclick="rate(this, 'career', 5)">●</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- SECTION 3: RELATIONSHIPS -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">03</div>
+      <div class="section-title-block">
+        <div class="section-category">Connection</div>
+        <div class="section-title">Friendships & Community</div>
+      </div>
+    </div>
+
+    <div class="question-block">
+      <div class="question">Who are my real people in this city right now?</div>
+      <textarea class="answer-area" placeholder="Name them. Not just acquaintances — the real ones..."></textarea>
+    </div>
+
+    <div class="question-block">
+      <div class="question">Have I lost anyone important (to life changes, distance, drift)?</div>
+      <textarea class="answer-area" placeholder="Acknowledge it. Some drift is natural. Some deserves attention..."></textarea>
+    </div>
+
+    <div class="question-block">
+      <div class="question">Am I putting in the effort to meet new people?</div>
+      <textarea class="answer-area" placeholder="Hobbies, classes, events, introductions I've been putting off..."></textarea>
+    </div>
+
+    <div class="rating-block">
+      <div class="rating-row">
+        <span class="rating-label">Depth of social connections</span>
+        <div class="rating-stars" data-group="friends">
+          <button class="star" onclick="rate(this, 'friends', 1)">●</button>
+          <button class="star" onclick="rate(this, 'friends', 2)">●</button>
+          <button class="star" onclick="rate(this, 'friends', 3)">●</button>
+          <button class="star" onclick="rate(this, 'friends', 4)">●</button>
+          <button class="star" onclick="rate(this, 'friends', 5)">●</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- SECTION 4: LOVE LIFE -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">04</div>
+      <div class="section-title-block">
+        <div class="section-category">Heart</div>
+        <div class="section-title">Love Life</div>
+      </div>
+    </div>
+
+    <div class="question-block">
+      <div class="question">How is this chapter of my love life going — honestly?</div>
+      <textarea class="answer-area" placeholder="Single, partnered, complicated — be real with yourself..."></textarea>
+    </div>
+
+    <div class="question-block">
+      <div class="question">What do I actually want here, and am I working towards it?</div>
+      <textarea class="answer-area" placeholder="Don't outsource this answer to what you think you 'should' want..."></textarea>
+    </div>
+
+    <div class="rating-block">
+      <div class="rating-row">
+        <span class="rating-label">Love life satisfaction</span>
+        <div class="rating-stars" data-group="love">
+          <button class="star" onclick="rate(this, 'love', 1)">●</button>
+          <button class="star" onclick="rate(this, 'love', 2)">●</button>
+          <button class="star" onclick="rate(this, 'love', 3)">●</button>
+          <button class="star" onclick="rate(this, 'love', 4)">●</button>
+          <button class="star" onclick="rate(this, 'love', 5)">●</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- SECTION 5: HEALTH -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">05</div>
+      <div class="section-title-block">
+        <div class="section-category">Wellbeing</div>
+        <div class="section-title">Health & Happiness</div>
+      </div>
+    </div>
+
+    <div class="question-block">
+      <div class="question">How is my body doing? Am I taking care of it?</div>
+      <textarea class="answer-area" placeholder="Sleep, movement, food, doctor visits you've been avoiding..."></textarea>
+    </div>
+
+    <div class="question-block">
+      <div class="question">How is my mental health? Am I stressed, numb, energised, depleted?</div>
+      <textarea class="answer-area" placeholder="The city has a way of normalising unsustainable stress. Check in honestly..."></textarea>
+    </div>
+
+    <div class="question-block">
+      <div class="question">What brings me genuine joy right now? Am I doing enough of it?</div>
+      <textarea class="answer-area" placeholder="Not what should bring you joy. What actually does?"></textarea>
+    </div>
+
+    <div class="rating-block">
+      <div class="rating-row">
+        <span class="rating-label">Physical health</span>
+        <div class="rating-stars" data-group="physical">
+          <button class="star" onclick="rate(this, 'physical', 1)">●</button>
+          <button class="star" onclick="rate(this, 'physical', 2)">●</button>
+          <button class="star" onclick="rate(this, 'physical', 3)">●</button>
+          <button class="star" onclick="rate(this, 'physical', 4)">●</button>
+          <button class="star" onclick="rate(this, 'physical', 5)">●</button>
+        </div>
+      </div>
+      <div class="rating-row">
+        <span class="rating-label">Mental health & happiness</span>
+        <div class="rating-stars" data-group="mental">
+          <button class="star" onclick="rate(this, 'mental', 1)">●</button>
+          <button class="star" onclick="rate(this, 'mental', 2)">●</button>
+          <button class="star" onclick="rate(this, 'mental', 3)">●</button>
+          <button class="star" onclick="rate(this, 'mental', 4)">●</button>
+          <button class="star" onclick="rate(this, 'mental', 5)">●</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- SECTION 6: PERSONAL GROWTH -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">06</div>
+      <div class="section-title-block">
+        <div class="section-category">Evolution</div>
+        <div class="section-title">Personal Growth</div>
+      </div>
+    </div>
+
+    <div class="question-block">
+      <div class="question">Who am I becoming? Is that who I want to be?</div>
+      <textarea class="answer-area" placeholder="Values, habits, identity — who is the version of you that's emerging?"></textarea>
+    </div>
+
+    <div class="question-block">
+      <div class="question">What did I learn this year — about myself, about life, about the city?</div>
+      <textarea class="answer-area" placeholder="Moments that shifted something in you..."></textarea>
+    </div>
+
+    <div class="question-block">
+      <div class="question">What's one thing I keep saying I'll do but haven't? Why?</div>
+      <textarea class="answer-area" placeholder="Be specific. The class, the trip, the conversation, the change..."></textarea>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- THE VERDICT -->
+  <div class="verdict-section">
+    <div class="verdict-title">The <em>Verdict</em></div>
+    <div class="verdict-sub">After going through all of this — how are you and your city doing?</div>
+
+    <div class="verdict-options">
+      <button class="verdict-btn" onclick="selectVerdict(this)">🔥 We're thriving</button>
+      <button class="verdict-btn" onclick="selectVerdict(this)">✅ It's working, mostly</button>
+      <button class="verdict-btn" onclick="selectVerdict(this)">⚠️ Something needs to change</button>
+      <button class="verdict-btn" onclick="selectVerdict(this)">🚪 It might be time to go</button>
+    </div>
+
+    <div class="question" style="color: #A09080; margin-bottom: 12px;">YOUR NEXT CHAPTER — what's one thing you're committing to in the next 12 months?</div>
+    <textarea class="verdict-note" placeholder="Write it here. Make it specific enough that next year's you can hold this year's you accountable..."></textarea>
+  </div>
+
+  <div class="print-bar">
+    <button class="print-btn" onclick="window.print()">Print or Save as PDF</button>
+    <div class="minnie-footer" style="margin-top: 20px;">☕ Coffee with Minnie · coffeewithminnie on YouTube</div>
+  </div>
+
+</div>
+
+<script>
+  function rate(btn, group, value) {
+    const container = btn.closest('.rating-stars');
+    const stars = container.querySelectorAll('.star');
+    stars.forEach((s, i) => {
+      s.classList.toggle('active', i < value);
+    });
+  }
+
+  function selectVerdict(btn) {
+    const siblings = btn.parentElement.querySelectorAll('.verdict-btn');
+    siblings.forEach(s => s.classList.remove('selected'));
+    btn.classList.add('selected');
+  }
+</script>
+</body>
+</html>
